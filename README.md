@@ -1,10 +1,8 @@
 # Sayed Jalal — Self-Building 3D Portfolio + AI Assistant 🤖
 
-A unique self-building 3D personal portfolio website with a built-in AI assistant powered by a RAG (Retrieval-Augmented Generation) pipeline.
+**🚀 Live Demo:** https://portfolio-3d-ai.onrender.com
 
-## 🚀 Live Demo
-Once deployed, add your live URL here:
-**Live URL:** `https://portfolio-3d-ai.onrender.com`
+A unique self-building 3D personal portfolio website with a built-in AI assistant powered by a RAG (Retrieval-Augmented Generation) pipeline.
 
 ## ✨ Features
 - **Self-Building Animation:** Wireframe blocks reveal and assemble themselves on page load.
