@@ -1,0 +1,10 @@
+Sayed Jalal Lodin is an AI and Machine Learning Engineer and a Computer Science student at Jahan University.
+Sayed Jalal's core skills include Python, NumPy, Pandas, Matplotlib, Scikit-Learn, PyTorch, Transformers, Embeddings, RAG, FastAPI, Docker, Git, GitHub, and Render Cloud.
+Sayed Jalal completed an intensive 40-day AI and Machine Learning roadmap from zero to professional level.
+Sayed Jalal has built two portfolio projects: an AI Customer Support Bot and a House Price Predictor API.
+The AI Customer Support Bot is a RAG (Retrieval-Augmented Generation) chatbot using local embeddings (BAAI/bge-small-en-v1.5), FastAPI, Docker, and is deployed live on Render at https://ai-support-bot-e8fb.onrender.com/
+The House Price Predictor API is a Random Forest Regression model trained on California Housing data, deployed with FastAPI and Docker.
+Sayed Jalal's GitHub username is jalalludin2032-ui and his email is jalalludin2032@gmail.com.
+Sayed Jalal has experience with classical ML (Regression, Classification, Decision Trees, Random Forest, KNN, SVM), Unsupervised ML (K-Means, PCA), Deep Learning (Neural Networks, PyTorch), and Generative AI (Transformers, BERT, GPT-2, Embeddings, Semantic Search, RAG).
+Sayed Jalal can deploy full-stack AI applications using FastAPI, Uvicorn, Docker, Git, and cloud platforms like Render.
+Sayed Jalal is looking for opportunities in AI Engineering, Machine Learning, and MLOps.
