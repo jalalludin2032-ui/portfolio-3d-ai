@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sayed Jalal | AI Engineer</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background:#05070d; color:#e6f1ff; overflow-x:hidden; }
+  canvas { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; }
+
+  /* Self-building blocks */
+  .block {
+    opacity:0;
+    transform: translateY(40px) scale(0.95);
+    transition: all 0.9s cubic-bezier(.2,.8,.2,1);
+    border:1px solid rgba(0,180,255,0.25);
+    box-shadow: 0 0 20px rgba(0,180,255,0.15);
+    background: rgba(10,20,35,0.65);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+  }
+  .block.show { opacity:1; transform: translateY(0) scale(1); }
+
+  header {
+    padding: 40px 20px 20px;
+    text-align:center;
+  }
+  h1 {
+    font-size: clamp(40px, 10vw, 110px);
+    letter-spacing: 6px;
+    color: transparent;
+    -webkit-text-stroke: 1px #7fdbff;
+    text-transform: uppercase;
+    font-weight: 900;
+    animation: glow 3s infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #00b4ff44; }
+    to   { text-shadow: 0 0 35px #00b4ffcc; }
+  }
+  .sub { color:#8ab4d6; margin-top:10px; font-size:18px; }
+
+  .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; display:flex; flex-direction:column; gap:28px; }
+
+  .block-inner { padding: 28px; }
+  h2 { color:#00b4ff; margin-bottom:14px; font-size:24px; }
+  p, li { color:#c9dff0; line-height:1.7; }
+  ul { padding-left:20px; }
+
+  .skills-grid { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .skill {
+    padding: 8px 14px;
+    border:1px solid #00b4ff55;
+    border-radius: 20px;
+    font-size: 14px;
+    background:#00b4ff10;
+    color:#7fdbff;
+  }
+
+  .project-card {
+    border:1px solid #00b4ff33;
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:14px;
+    background:#0b1524;
+  }
+  .project-card h3 { color:#7fdbff; margin-bottom:6px; }
+  .project-card a { color:#00b4ff; text-decoration:none; font-weight:bold; }
+  .project-card a:hover { text-decoration:underline; }
+
+  /* Chat widget */
+  #chat-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00b4ff, #0050ff);
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #00b4ff88;
+    z-index: 1000;
+  }
+  #chat-box {
+    position: fixed;
+    bottom: 95px;
+    right: 20px;
+    width: 330px;
+    max-height: 480px;
+    background: #0b1524;
+    border: 1px solid #00b4ff44;
+    border-radius: 16px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+    box-shadow: 0 0 30px #00b4ff44;
+  }
+  #chat-header {
+    background: #00b4ff22;
+    padding: 12px 16px;
+    font-weight: bold;
+    color: #7fdbff;
+    border-bottom: 1px solid #00b4ff33;
+  }
+  #chat-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    height: 300px;
+    font-size: 14px;
+  }
+  .msg-user { color:#00b4ff; margin: 8px 0; }
+  .msg-bot { color:#e6f1ff; margin: 8px 0; }
+  .conf { color:#6688aa; font-size: 11px; margin-top:2px; }
+  #chat-input-row {
+    display: flex;
+    border-top: 1px solid #00b4ff33;
+  }
+  #chat-input {
+    flex: 1;
+    padding: 10px;
+    background: #050a12;
+    border: none;
+    color: white;
+    outline: none;
+  }
+  #chat-send {
+    padding: 10px 16px;
+    background: #00b4ff;
+    border: none;
+    color: #001018;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  footer { text-align:center; padding: 40px 20px; color:#6688aa; font-size:14px; }
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<header class="block" id="hero">
+  <h1>DEVELOPER</h1>
+  <div class="sub">Hi, I'm <b style="color:#7fdbff">Sayed Jalal Lodin</b> — AI & Machine Learning Engineer</div>
+</header>
+
+<div class="container">
+
+  <section class="block block-inner">
+    <h2>About Me</h2>
+    <p>I build AI systems from zero to cloud — Machine Learning models, Deep Learning with PyTorch, RAG chatbots with Transformers, and production APIs with FastAPI & Docker. I'm currently studying at Jahan University and have completed a 40+ day intensive AI/ML roadmap with multiple live deployments.</p>
+  </section>
+
+  <section class="block block-inner">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <span class="skill">Python</span>
+      <span class="skill">NumPy</span>
+      <span class="skill">Pandas</span>
+      <span class="skill">Matplotlib</span>
+      <span class="skill">Scikit-Learn</span>
+      <span class="skill">PyTorch</span>
+      <span class="skill">Transformers</span>
+      <span class="skill">Embeddings</span>
+      <span class="skill">RAG</span>
+      <span class="skill">FastAPI</span>
+      <span class="skill">Docker</span>
+      <span class="skill">Git / GitHub</span>
+      <span class="skill">Render Cloud</span>
+    </div>
+  </section>
+
+  <section class="block block-inner">
+    <h2>Projects</h2>
+    <div class="project-card">
+      <h3>🤖 AI Customer Support Bot (Live)</h3>
+      <p>RAG semantic search chatbot using local embeddings (BAAI/bge-small-en-v1.5), FastAPI, Docker, deployed on Render.</p>
+      <p><a href="https://ai-support-bot-e8fb.onrender.com/" target="_blank">Live Demo →</a></p>
+    </div>
+    <div class="project-card">
+      <h3>🏠 House Price Predictor API</h3>
+      <p>Random Forest Regressor trained on California Housing data, served with FastAPI & Docker.</p>
+      <p><a href="https://github.com/jalalludin2032-ui/house-price-api" target="_blank">GitHub Repo →</a></p>
+    </div>
+  </section>
+
+  <section class="block block-inner">
+    <h2>Contact</h2>
+    <p>GitHub: <a href="https://github.com/jalalludin2032-ui" style="color:#00b4ff">github.com/jalalludin2032-ui</a></p>
+    <p>Email: <a href="mailto:jalalludin2032@gmail.com" style="color:#00b4ff">jalalludin2032@gmail.com</a></p>
+  </section>
+
+</div>
+
+<footer class="block">© 2026 Sayed Jalal Lodin — Built from scratch with Python & AI.</footer>
+
+<!-- Chat Widget -->
+<button id="chat-toggle" onclick="toggleChat()">🤖</button>
+<div id="chat-box">
+  <div id="chat-header">AI Assistant — Ask about my CV</div>
+  <div id="chat-messages"></div>
+  <div id="chat-input-row">
+    <input id="chat-input" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') sendMsg()" />
+    <button id="chat-send" onclick="sendMsg()">Send</button>
+  </div>
+</div>
+
+<script>
+// Self-building reveal
+const blocks = document.querySelectorAll('.block');
+window.addEventListener('load', () => {
+  blocks.forEach((b, i) => {
+    setTimeout(() => b.classList.add('show'), 200 + i * 220);
+  });
+});
+
+// Chat
+function toggleChat() {
+  const box = document.getElementById('chat-box');
+  box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+}
+
+async function sendMsg() {
+  const input = document.getElementById('chat-input');
+  const q = input.value.trim();
+  if (!q) return;
+  const msgs = document.getElementById('chat-messages');
+  msgs.innerHTML += `<div class="msg-user"><b>You:</b> ${q}</div>`;
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+
+  try {
+    const res = await fetch('/ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q })
+    });
+    const data = await res.json();
+    msgs.innerHTML += `<div class="msg-bot"><b>Bot:</b> ${data.answer}<div class="conf">Confidence: ${data.confidence}</div></div>`;
+  } catch (e) {
+    msgs.innerHTML += `<div class="msg-bot">Error reaching server.</div>`;
+  }
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// Simple animated starfield background
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let stars = [];
+for (let i = 0; i < 120; i++) {
+  stars.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.5, d: Math.random()*0.5 });
+}
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = '#00b4ff';
+  stars.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    ctx.fill();
+    s.y += s.d;
+    if (s.y > canvas.height) s.y = 0;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
